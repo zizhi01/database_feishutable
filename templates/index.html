@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}个人博客 - 首页{% endblock %}
+
+{% block content %}
+<header class="header">
+    <h1 class="site-title">个人博客</h1>
+    <p class="site-subtitle">记录思考，分享感悟</p>
+</header>
+
+<main class="main-content">
+    {% if articles %}
+        <div class="articles-list">
+            {% for article in articles %}
+            <article class="article-card">
+                <a href="{{ url_for('article_detail', record_id=article.record_id) }}" target="_blank" class="article-link">
+                    <h2 class="article-title">{{ article.title }}</h2>
+                    
+                    {% if article.quote %}
+                    <div class="article-quote">
+                        <strong>{{ article.quote }}</strong>
+                    </div>
+                    {% endif %}
+                    
+                    {% if article.summary %}
+                    <div class="article-summary">
+                        {{ article.summary }}
+                    </div>
+                    {% endif %}
+                    
+                    {% if article.content %}
+                    <div class="article-preview">
+                        {{ article.content[:100] }}{% if article.content|length > 100 %}...{% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="article-meta">
+                        <span class="read-more">阅读全文 →</span>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>暂无文章</p>
+        </div>
+    {% endif %}
+</main>
+
+<footer class="footer">
+    <p>&copy; 2024 个人博客. All rights reserved.</p>
+</footer>
+{% endblock %}
+

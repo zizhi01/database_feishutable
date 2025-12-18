@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保存到飞书博客</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>保存到飞书博客</h1>
+        </div>
+        
+        <div class="content">
+            <div class="info-section">
+                <label>页面标题：</label>
+                <div class="title-display" id="pageTitle">加载中...</div>
+            </div>
+            
+            <div class="info-section">
+                <label>页面链接：</label>
+                <div class="url-display" id="pageUrl">加载中...</div>
+            </div>
+            
+            <div class="button-section">
+                <button id="saveButton" class="save-button">
+                    <span class="button-text">保存到飞书表格</span>
+                    <span class="button-loader" id="loader" style="display: none;">⏳</span>
+                </button>
+            </div>
+            
+            <div class="message" id="message"></div>
+        </div>
+        
+        <div class="footer">
+            <p>配置服务器地址：</p>
+            <input type="text" id="serverUrl" placeholder="http://localhost:5001" value="http://localhost:5001">
+            <button id="saveConfig" class="config-button">保存配置</button>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
+

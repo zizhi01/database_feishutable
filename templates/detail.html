@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} - 个人博客{% endblock %}
+
+{% block content %}
+<header class="header">
+    <a href="{{ url_for('index') }}" class="back-link">← 返回首页</a>
+    <h1 class="site-title">个人博客</h1>
+</header>
+
+<main class="main-content">
+    <article class="article-detail">
+        <h1 class="article-title">{{ article.title }}</h1>
+        
+        {% if article.quote %}
+        <div class="article-quote">
+            <strong>{{ article.quote }}</strong>
+        </div>
+        {% endif %}
+        
+        {% if article.summary %}
+        <div class="article-summary">
+            {{ article.summary }}
+        </div>
+        {% endif %}
+        
+        {% if article.content %}
+        <div class="article-content">
+            {{ article.content|replace('\n', '<br>')|safe }}
+        </div>
+        {% endif %}
+    </article>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2024 个人博客. All rights reserved.</p>
+</footer>
+{% endblock %}
+
